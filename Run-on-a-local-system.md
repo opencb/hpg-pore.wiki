@@ -1,5 +1,3 @@
-#### Running on a local environment
-
 Create a folder and download there the previous compressed FAST5 dataset, then uncompress this file:
 
     $ mkdir tutorial
