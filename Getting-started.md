@@ -12,7 +12,7 @@ The table below lists the available HPG Pore's commands and the environment (loc
 |------------------|---------|--------|
 | stats            |   yes   |  yes   |
 | events           |   yes   |  yes   |
-| squiggle         |   yes   |  yes   |
+| signal           |   yes   |  yes   |
 | fasta            |   yes   |  yes   |
 | fastq            |   yes   |  yes   |
 | import           |   no    |  yes   |
