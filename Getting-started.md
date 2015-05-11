@@ -6,8 +6,8 @@ To run this worked example you also need:
     
 HPG Pore runs both:
 
-1. on a local environment, i.e., a single computer with a local or distributed POSIX file system, and 
-2. on a Hadoop environment, a cluster of computers that implements the map-reduce paradigm.
+* on a local environment, i.e., a single computer with a local or distributed POSIX file system, and 
+* on a Hadoop environment, a cluster of computers that implements the map-reduce paradigm.
 
 The table below lists the available HPG Pore's commands and the environment (local or Hadoop) where it can run.
 
