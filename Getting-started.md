@@ -204,3 +204,17 @@ For this Fast5 file, two signals are plotted for the template and complement seq
 
 
 #### Running on a Hadoop environment
+
+About [Hadoop](http://hadoop.apache.org/)
+
+First, you have to import your local Fast5 files to the Hadoop file system (HDFS), so:
+
+     ./hpg-pore.sh import --in test_fast5 --out fast5_in_hdfs
+
+You can check your files where copy to HDFS by executing the Hadoop's command _ls_:
+
+    $ hadoop fs -ls fast5_in_hdfs
+    Found 2 items
+    -rw-r--r--   3 hadoopuser1 hadoopuser1   89468918 2015-05-11 17:12 fast5_in_hdfs/data
+    -rw-r--r--   3 hadoopuser1 hadoopuser1        203 2015-05-11 17:12 fast5_in_hdfs/index
+
