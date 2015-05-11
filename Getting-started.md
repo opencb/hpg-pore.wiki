@@ -56,7 +56,7 @@ To see all available commands and parameters, type:
 
     To get back your Fast5 files imported to the Hadoop environment, use the command:e Hadoop file system by running the command:
 
-      export        copy back your Fast5 files in the local filesystem from the Hadoop environment
+      export    copy back your Fast5 files in the local filesystem from the Hadoop environment
 
     Other commands:
 
