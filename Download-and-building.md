@@ -24,8 +24,8 @@ To build the HPG Aligner application you need to install in your system:
 * gcc
 
 
-Finally, use Maven to build the HPG Pore application:
+Finally, use the script _**build.sh**_ to build the HPG Pore application:
 
-    mvn install
+    ./build.sh
 
 If the compliation succeeds, it will create the jar _**hpgpore.jar**_ and the dynamic library _**libhpgpore.so**_
