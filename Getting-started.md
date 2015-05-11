@@ -205,7 +205,7 @@ For this Fast5 file, two signals are plotted for the template and complement seq
 
 #### Running on a Hadoop environment
 
-About [Hadoop](http://hadoop.apache.org/)
+[About how to download and install Hadoop](http://hadoop.apache.org/)
 
 First, you have to import your local Fast5 files to the Hadoop file system (HDFS), so:
 
@@ -218,7 +218,7 @@ You can check your files were copied to the HDFS by executing the Hadoop's comma
     -rw-r--r--   3 hadoopuser1 hadoopuser1   89468918 2015-05-11 17:12 fast5_in_hdfs/data
     -rw-r--r--   3 hadoopuser1 hadoopuser1        203 2015-05-11 17:12 fast5_in_hdfs/index
 
-The HPG Pore's command **_fast5names_** list of the filenames imported to the Hadoop system:
+The HPG Pore's command **_fast5names_** lists the filenames imported to the Hadoop system:
 
      $ ./hpg-pore.sh fast5names --in fast5_in_hdfs
      LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch13_file33_strand.fast5
@@ -228,7 +228,14 @@ The HPG Pore's command **_fast5names_** list of the filenames imported to the Ha
      ...
      ...
 
-These fast5names are useful when you want to extract raw data of the electronic signal measured or to plot that signal from a given Fast5 file, e.g. plotting the signal for the first 10 seconds (on a Hadoop environment you must set the parameter _--hadoop_):
+These Fast5 names are useful to extract raw data of the electronic signal measured or to plot that signal from a given Fast5 file, e.g. plotting the signal for the first 10 seconds (on a Hadoop environment you must set the parameter _--hadoop_):
 
     $ mkdir out-signal
     $ /hpg-pore.sh signal --in fast5_in_hdfs --fast5name LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch15_file33_strand.fast5 --out out-signal --min 0 --max 10 --hadoop
+
+As on the local environment, two images were generated:
+
+    $ ls -ltr out-signal/
+    total 236
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1 115690 May 11 17:32 template_signal.jpg
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1 120621 May 11 17:32 complement_signal.jpg
