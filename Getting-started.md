@@ -245,6 +245,11 @@ Extracting raw data of the electronic signam measured for the previous file:
     $ mkdir out-events
     $ /hpg-pore.sh events --in fast5_in_hdfs --fast5name 
 
+    $ ls -ltr out-events/
+    total 1968
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1 419437 May 11 17:51 template_events.txt
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1 583939 May 11 17:51 complement_events.txt
+
     $ head out-events/template_events.txt 
     mean    start   stdv    length  model_state     model_level     move    p_model_state   mp_state        p_mp_state      p_A     p_C     p_G     p_G     p_Traw_index
     85.384529       20407.621094    2.983408        0.018000        TTACT   145.747223      0       0.059361        TTACT   0.059361        0.361061        0.228866   0.190751        0.151697        0
