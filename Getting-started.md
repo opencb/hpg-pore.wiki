@@ -207,7 +207,7 @@ For this Fast5 file, two signals are plotted for the template and complement seq
 
 [About how to download and install Hadoop](http://hadoop.apache.org/)
 
-First, you have to import your local Fast5 files to the Hadoop file system (HDFS), so:
+Before processing your Fast5 files on a Hadoop environment, you have to import them to the Hadoop file system (HDFS), by invoking the command **_import_**:
 
      ./hpg-pore.sh import --in test_fast5 --out fast5_in_hdfs
 
