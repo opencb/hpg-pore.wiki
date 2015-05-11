@@ -33,4 +33,6 @@ If the compliation succeeds, it will create the Java package hpg-pore.jar and th
     hpg-pore-0.1.0-jar-with-dependencies.jar
     libhpgpore.so
 
+To clean the HPG Pore, use the script _**clean.sh**:
 
+    ./clean.sh
