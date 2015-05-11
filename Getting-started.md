@@ -239,3 +239,16 @@ As on the local environment, two images were generated:
     total 236
     -rw-rw-r--. 1 hadoopuser1 hadoopuser1 115690 May 11 17:32 template_signal.jpg
     -rw-rw-r--. 1 hadoopuser1 hadoopuser1 120621 May 11 17:32 complement_signal.jpg
+
+Extracting raw data of the electronic signam measured for the previous file:
+
+    $ mkdir out-events
+    $ /hpg-pore.sh events --in fast5_in_hdfs --fast5name 
+
+    $ head out-events/template_events.txt 
+    mean    start   stdv    length  model_state     model_level     move    p_model_state   mp_state        p_mp_state      p_A     p_C     p_G     p_G     p_Traw_index
+    85.384529       20407.621094    2.983408        0.018000        TTACT   145.747223      0       0.059361        TTACT   0.059361        0.361061        0.228866   0.190751        0.151697        0
+    86.403023       20407.638672    1.502944        0.009800        TACTC   146.695374      1       0.057656        TACTC   0.057656        0.289311        0.377167   0.170088        0.127892        1
+    83.816956       20407.648438    2.903588        0.011000        ACTCT   144.912308      1       0.138554        ACTCT   0.138554        0.216352        0.158154   0.152406        0.375754        2
+    86.954803       20407.660156    1.632599        0.072200        CTCTG   147.157684      1       0.204316        CTCTG   0.204316        0.228167        0.641092   0.090397        0.018639        3
+    82.601898       20407.730469    1.926103        0.012600        TCTGC   142.219894      1       0.174193        TCTGC   0.174193        0.018027        0.020496   0.114566        0.830867        4
