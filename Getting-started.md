@@ -3,22 +3,6 @@ You can learn how to use some of the HPG Pore most important features in this 5-
 To run this worked example you also need:
 
 * A small FAST5 dataset: [test_fast5.tar.gz](datasets/test_fast5.tar.gz)
-
-#### Preparing the environment
-
-Create a folder and download there the previous compressed FAST5 dataset, then uncompress this file:
-
-    $ mkdir tutorial
-    $ cd tutorial
-    $ tar zxvf test_fast5.tar.gz
-
-HPG Pore script, jar and dynamic library are assumed to be in the same directory than data in this tutorial, so copy it into the folder. Now you should have these files:
-
-    test_fast5
-    test_fast5.tar.gz
-    hpg-pore-0.1.0-jar-with-dependencies.jar
-    libhpgpore.so
-    hpg-pore.sh
     
 HPG Pore runs both a) on a local environment, i.e., a single computer with a local or distributed POSIX file system, and b) on a Hadoop environment, a cluster of computers that implements the map-reduce paradigm.
 
@@ -66,6 +50,20 @@ To see all available commands and parameters, type:
     Most commands print help when invoked w/o parameters.
 
 #### Running on a local environment
+
+Create a folder and download there the previous compressed FAST5 dataset, then uncompress this file:
+
+    $ mkdir tutorial
+    $ cd tutorial
+    $ tar zxvf test_fast5.tar.gz
+
+Copy the HPG Pore script, the jar and dynamic library in the folder _tutorial_ (where you have downloaded and uncompressed the dataset). So, you should have these files in that folder:
+
+    test_fast5
+    test_fast5.tar.gz
+    hpg-pore-0.1.0-jar-with-dependencies.jar
+    libhpgpore.so
+    hpg-pore.sh
 
 
 
