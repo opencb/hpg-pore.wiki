@@ -181,7 +181,7 @@ For this Fast5 file, two signals are plotted for the template and complement seq
 
 ![Signal for the template sequence](img/template_signal.jpg)
 
-![Signal for the complement sequence](img/template_signal.jpg)
+![Signal for the complement sequence](img/complement_signal.jpg)
 
 
 
