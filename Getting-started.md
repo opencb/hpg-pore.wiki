@@ -27,7 +27,7 @@ To see all available commands and parameters, type:
            where COMMAND is one of:
 
       stats        explore Fast5 reads by computing statistics and plotting charts
-      squiggle     plot the measured signal for a given Fast5 read
+      signal       plot the measured signal for a given Fast5 read
       events       extract events in text file for a given Fast5 read
       fastq        extract the sequences in Fastq format for a set of Fast5 reads
       fasta        extract the sequences in Fasta format for a set of Fast5 reads
