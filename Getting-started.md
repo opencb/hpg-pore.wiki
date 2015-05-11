@@ -8,9 +8,9 @@ To run this worked example you also need:
 
 Create a folder and download there the previous compressed FAST5 dataset, then uncompress this file:
 
-    mkdir tutorial
-    cd tutorial
-    tar zxvf test_fast5.tar.gz
+    $ mkdir tutorial
+    $ cd tutorial
+    $ tar zxvf test_fast5.tar.gz
 
 HPG Pore script, jar and dynamic library are assumed to be in the same directory than data in this tutorial, so copy it into the folder. Now you should have these files:
 
@@ -37,7 +37,7 @@ The table below lists the available HPG Pore's commands and the environment (loc
 
 To see all available commands and parameters, type:
 
-    ./hpp-pore.sh -h
+    $ ./hpp-pore.sh -h
 
     Usage: hpg-pore.sh COMMAND
            where COMMAND is one of:
