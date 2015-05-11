@@ -243,7 +243,7 @@ As on the local environment, two images were generated:
 Extracting raw data of the electronic signam measured for the previous file:
 
     $ mkdir out-events
-    $ /hpg-pore.sh events --in fast5_in_hdfs --fast5name 
+    $ ./hpg-pore.sh events --in fast5_in_hdfs --fast5name LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch15_file33_strand.fast5 --out out-events/ --hadoop
 
     $ ls -ltr out-events/
     total 1968
