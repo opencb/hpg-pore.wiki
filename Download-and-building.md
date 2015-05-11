@@ -1,0 +1,31 @@
+## Download
+In order to download the project from the GitHub repository, you need to install _**git**_ in your system.
+* To install _**git**_ in Ubuntu and Debian systems, run:
+    `apt-get install git`
+
+* To install _**git**_ in Centos and Fedora systems, run:
+    `yum install git`
+
+Once _**git**_ installed, you download the project by by invoking the following _git_ commands:
+
+    git clone https://github.com/opencb/hpg-pore.git
+    cd hpg-pore
+
+
+## Building
+For a HPG Pore's stable version, choose the git branch _master_, both for hpg-pore. The branch _develop_ contains the most recent HPG Pore version.
+
+    git checkout master
+
+To build the HPG Aligner application you need to install in your system:
+
+* Java
+* Maven
+* gcc
+
+
+Finally, use Maven to build the HPG Pore application:
+
+    mvn install
+
+If the compliation succeeds, it will create the jar _**hpgpore.jar**_ and the dynamic library _**libhpgpore.so**_
