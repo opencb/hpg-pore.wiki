@@ -65,6 +65,81 @@ Copy the HPG Pore script, the jar and dynamic library in the folder _tutorial_ (
     libhpgpore.so
     hpg-pore.sh
 
+To run the command **_stats_**, first you should create a folder where to save the output results:
+
+     $ mkdir out-stats
+     $ ./hpg-pore.sh stats --in test_fast5 --out out-stats
+
+The command **_stats_** creates a file summary.txt containing several statistics and a folder per run to save histograms and graphs. In our example:
+
+    $ ls -ltr out-stats/
+    total 8
+    drwxrwxr-x 2 jtarraga jtarraga 4096 May 11 12:08 d5c085dc93da5740a906ccfd86aad93c2f0a44c8
+    -rw-rw-r-- 1 jtarraga jtarraga 1061 May 11 12:19 summary.txt
+
+The content of the file _summary.txt_:
+
+    $ cat out-stats/summary.txt
+    -----------------------------------------------------------------------
+     Statistics for run d5c085dc93da5740a906ccfd86aad93c2f0a44c8
+    -----------------------------------------------------------------------
+
+    Template:
+            Num. seqs: 69
+            Num. nucleotides: 341458
+
+            Mean read length: 4948
+            Min. read length: 42
+            Max. read length: 17420
+
+            Nucleotides content:
+                    A: 80450 (23.56 %)
+                    T: 86374 (25.30 %)
+                    G: 90780 (26.59 %)
+                    C: 83854 (24.56 %)
+                    N: 0 (0.00 %)
+
+                   GC: 51.14 %
+
+            Mean read quality: 37
+
+    Complement:
+            Num. seqs: 26
+            Num. nucleotides: 144914
+
+            Mean read length: 5573
+            Min. read length: 830
+            Max. read length: 9544
+
+            Nucleotides content:
+                    A: 35648 (24.60 %)
+                    T: 36154 (24.95 %)
+                    G: 37993 (26.22 %)
+                    C: 35119 (24.23 %)
+                    N: 0 (0.00 %)
+
+                    GC: 50.45 %
+
+            Mean read quality: 37
+
+    2D:
+            Num. seqs: 20
+            Num. nucleotides: 136257
+
+            Mean read length: 6812
+            Min. read length: 1916
+            Max. read length: 10090
+
+            Nucleotides content:
+                    A: 34325 (25.19 %)
+                    T: 34088 (25.02 %)
+                    G: 34143 (25.06 %)
+                    C: 33701 (24.73 %)
+                    N: 0 (0.00 %)
+
+                    GC: 49.79 %
+
+            Mean read quality: 42
 
 
 #### Running on a Hadoop environment
