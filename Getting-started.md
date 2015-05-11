@@ -240,7 +240,7 @@ As on the local environment, two images were generated:
     -rw-rw-r--. 1 hadoopuser1 hadoopuser1 115690 May 11 17:32 template_signal.jpg
     -rw-rw-r--. 1 hadoopuser1 hadoopuser1 120621 May 11 17:32 complement_signal.jpg
 
-Extracting raw data of the electronic signam measured for the previous file:
+Extracting raw data of the electronic signal measured for the previous file:
 
     $ mkdir out-events
     $ ./hpg-pore.sh events --in fast5_in_hdfs --fast5name LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch15_file33_strand.fast5 --out out-events/ --hadoop
@@ -257,3 +257,30 @@ Extracting raw data of the electronic signam measured for the previous file:
     83.816956       20407.648438    2.903588        0.011000        ACTCT   144.912308      1       0.138554        ACTCT   0.138554        0.216352        0.158154   0.152406        0.375754        2
     86.954803       20407.660156    1.632599        0.072200        CTCTG   147.157684      1       0.204316        CTCTG   0.204316        0.228167        0.641092   0.090397        0.018639        3
     82.601898       20407.730469    1.926103        0.012600        TCTGC   142.219894      1       0.174193        TCTGC   0.174193        0.018027        0.020496   0.114566        0.830867        4
+
+The command _**export**_ allows you to get back your Fast5 files from the Hadoop filesystem. Use the parameter _fast5name_ to export a given Fast5 file, otherwise all your Fast5 files will be exported:
+
+Exporting one single file:
+
+    $ mkdir out-export
+    $ ./hpg-pore.sh export --in fast5_in_hdfs --fast5name LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch15_file33_strand.fast5 --out out-export/
+
+    $ ls -ltr out-export/
+    total 1816
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1 1856590 May 11 18:03 LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch15_file33_strand.fast5
+
+Exporting all:
+
+    $ ./hpg-pore.sh export --in fast5_in_hdfs --out out-export/
+
+    $ ls -ltr out-export/
+    total 127976
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1 1318766 May 11 18:05 LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch13_file33_strand.fast5
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1 1639952 May 11 18:05 LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch14_file33_strand.fast5
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1 1856590 May 11 18:05 LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch15_file33_strand.fast5
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1  669484 May 11 18:05 LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch163_file33_strand.fast5
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1 2280863 May 11 18:05 LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch166_file33_strand.fast5
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1  857543 May 11 18:05 LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch167_file33_strand.fast5
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1 1715957 May 11 18:05 LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch186_file33_strand.fast5
+    ...
+    ...
