@@ -179,7 +179,7 @@ A folder is created per run, in our case, we have one run: d5c085dc93da5740a906c
     -rw-rw-r-- 1 jtarraga jtarraga 290472 May 11 14:28 complement.fq
     -rw-rw-r-- 1 jtarraga jtarraga 273008 May 11 14:28 2D.fq
 
-For a given Fast5 file you can also extract raw data of the electronic signal measured (by executing the command **_events_**) and plot the signal over time (command **_signal_**), e.g. plotting the signal for the first 10 seconds:
+For a given Fast5 file you can also extract raw data of the electronic signal measured (by executing the command **_events_**) and plot the signal over time (by using the command **_signal_**), e.g. plotting the signal for the first 10 seconds:
 
     $ mkdir out-signal
     $ /hpg-pore.sh signal --in test_fast5/LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch15_file33_strand.fast5 --out out-signal --min 0 --max 10
