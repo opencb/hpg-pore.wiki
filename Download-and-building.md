@@ -28,11 +28,11 @@ Finally, use the script _**build.sh**_ to build the HPG Pore application:
 
     ./build.sh
 
-If the compliation succeeds, it will create the Java package hpg-pore.jar and the C native dynamic library hpgpore.so in the current directory:
+If the compilation succeeds, it will create the Java package hpg-pore.jar and the C native dynamic library hpgpore.so in the current directory:
 
     hpg-pore-0.1.0-jar-with-dependencies.jar
     libhpgpore.so
 
-To clean the HPG Pore, use the script _**clean.sh**:
+In addition, the script _**clean.sh**_ removes the generated files after building the HPG Pore (including the files .jar and .so):
 
     ./clean.sh
