@@ -3,22 +3,7 @@ You can learn how to use some of the HPG Pore most important features in this 5-
 To run this worked example you also need:
 
 * A small FAST5 dataset: [test_fast5.tar.gz](datasets/test_fast5.tar.gz)
-
-#### Preparing the environment
-
-Create a folder and download there the compressed FAST5 dataset and human chromosome, then uncompress this file:
-
-    mkdir tutorial
-    cd tutorial
-    tar zxvf test_fast5.tar.gz
-
-HPG Pore script, jar and dynamic library are assumed to be in the same directory than data in this tutorial, so copy it into the folder. Now you should have these files:
-
-    test_fast5
-    hpg-pore.sh
-    hpgpore.jar
-    libhpgpore.so
-
+    
 HPG Pore runs both a) on a local environment, i.e., a single computer with a local or distributed POSIX file system, and b) on a Hadoop environment, a cluster of computers that implements the map-reduce paradigm.
 
 The table below lists the available HPG Pore's commands and the environment (local or Hadoop) where it can run.
@@ -36,11 +21,150 @@ The table below lists the available HPG Pore's commands and the environment (loc
 
 To see all available commands and parameters, type:
 
-    ./hpp-pore.sh -h
+    $ ./hpp-pore.sh -h
 
+    Usage: hpg-pore.sh COMMAND
+           where COMMAND is one of:
+
+      stats        explore Fast5 reads by computing statistics and plotting charts
+      squiggle     plot the measured signal for a given Fast5 read
+      events       extract events in text file for a given Fast5 read
+      fastq        extract the sequences in Fastq format for a set of Fast5 reads
+      fasta        extract the sequences in Fasta format for a set of Fast5 reads
+      fast5names   extract all Fast5 names stored in the HDFS Hadoop file
+
+    Previous commands can run both on a local system and on a Hadoop environment (for the latter, use the option --hadoop.
+    Before executing those commands on a Hadoop environment, you must copy your Fast5 files to the Hadoop file system by running the command:
+
+      import    copy the Fast5 files into the Hadoop environment (a HDFS Hadoop file)
+
+    To get back your Fast5 files imported to the Hadoop environment, use the command:e Hadoop file system by running the command:
+
+      export    copy back your Fast5 files in the local filesystem from the Hadoop environment
+
+    Other commands:
+
+      version   print the version
+      help      print this help
+
+    Most commands print help when invoked w/o parameters.
 
 #### Running on a local environment
 
+Create a folder and download there the previous compressed FAST5 dataset, then uncompress this file:
+
+    $ mkdir tutorial
+    $ cd tutorial
+    $ tar zxvf test_fast5.tar.gz
+
+Copy the HPG Pore script, the jar and dynamic library in the folder _tutorial_ (where you have downloaded and uncompressed the dataset). So, you should have these files in that folder:
+
+    test_fast5
+    test_fast5.tar.gz
+    hpg-pore-0.1.0-jar-with-dependencies.jar
+    libhpgpore.so
+    hpg-pore.sh
+
+To run the command **_stats_**, first you should create a folder where to save the output results:
+
+     $ mkdir out-stats
+     $ ./hpg-pore.sh stats --in test_fast5 --out out-stats
+
+The command **_stats_** creates a file summary.txt containing several statistics and a folder per run to save histograms and graphs. In our example:
+
+    $ ls -ltr out-stats/
+    total 8
+    drwxrwxr-x 2 jtarraga jtarraga 4096 May 11 12:08 d5c085dc93da5740a906ccfd86aad93c2f0a44c8
+    -rw-rw-r-- 1 jtarraga jtarraga 1061 May 11 12:19 summary.txt
+
+The content of the file _summary.txt_:
+
+    $ cat out-stats/summary.txt
+    -----------------------------------------------------------------------
+     Statistics for run d5c085dc93da5740a906ccfd86aad93c2f0a44c8
+    -----------------------------------------------------------------------
+
+    Template:
+            Num. seqs: 69
+            Num. nucleotides: 341458
+
+            Mean read length: 4948
+            Min. read length: 42
+            Max. read length: 17420
+
+            Nucleotides content:
+                    A: 80450 (23.56 %)
+                    T: 86374 (25.30 %)
+                    G: 90780 (26.59 %)
+                    C: 83854 (24.56 %)
+                    N: 0 (0.00 %)
+
+                   GC: 51.14 %
+
+            Mean read quality: 37
+
+    Complement:
+            Num. seqs: 26
+            Num. nucleotides: 144914
+
+            Mean read length: 5573
+            Min. read length: 830
+            Max. read length: 9544
+
+            Nucleotides content:
+                    A: 35648 (24.60 %)
+                    T: 36154 (24.95 %)
+                    G: 37993 (26.22 %)
+                    C: 35119 (24.23 %)
+                    N: 0 (0.00 %)
+
+                    GC: 50.45 %
+
+            Mean read quality: 37
+
+    2D:
+            Num. seqs: 20
+            Num. nucleotides: 136257
+
+            Mean read length: 6812
+            Min. read length: 1916
+            Max. read length: 10090
+
+            Nucleotides content:
+                    A: 34325 (25.19 %)
+                    T: 34088 (25.02 %)
+                    G: 34143 (25.06 %)
+                    C: 33701 (24.73 %)
+                    N: 0 (0.00 %)
+
+                    GC: 49.79 %
+
+            Mean read quality: 42
+
+And the histograms and images generated by the the run _5c085dc93da5740a906ccfd86aad93c2f0a44c8_:
+
+    $ ls -ltr out-stats/d5c085dc93da5740a906ccfd86aad93c2f0a44c8/
+    total 2216
+    -rw-rw-r-- 1 jtarraga jtarraga 122091 May 11 13:16 reads_per_channel.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 114092 May 11 13:16 yield_per_channel.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 143430 May 11 13:16 Template_length_histogram.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 136725 May 11 13:16 Complement_length_histogram.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 130031 May 11 13:16 2D_length_histogram.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga  72637 May 11 13:16 Template_quality_histogram.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga  79887 May 11 13:16 Complement_quality_histogram.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga  72701 May 11 13:16 2D_quality_histogram.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga  99084 May 11 13:16 Template_yield.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 100973 May 11 13:16 Complement_yield.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga  95601 May 11 13:16 2D_yield.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 101578 May 11 13:16 Template_quality_per_pos.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 110502 May 11 13:16 Complement_quality_per_pos.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 103784 May 11 13:16 2D_quality_per_pos.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 118299 May 11 13:16 Template_content_per_pos.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 135003 May 11 13:16 Complement_content_per_pos.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 133907 May 11 13:16 2D_content_per_pos.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga  90795 May 11 13:16 Template_GC_histogram.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga  91373 May 11 13:16 Complement_GC_histogram.jpg
+    -rw-rw-r-- 1 jtarraga jtarraga 101286 May 11 13:16 2D_GC_histogram.jpg
 
 
 #### Running on a Hadoop environment
