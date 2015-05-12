@@ -207,6 +207,20 @@ For this Fast5 file, two signals are plotted for the template and complement seq
 
 [About how to download and install Hadoop](http://hadoop.apache.org/)
 
+Create a folder and download there the previous compressed FAST5 dataset, then uncompress this file:
+
+    $ mkdir tutorial
+    $ cd tutorial
+    $ tar zxvf test_fast5.tar.gz
+
+Copy the HPG Pore script, the jar and dynamic library in the folder _tutorial_ (where you have downloaded and uncompressed the dataset). So, you should have these files in that folder:
+
+    test_fast5
+    test_fast5.tar.gz
+    hpg-pore-0.1.0-jar-with-dependencies.jar
+    libhpgpore.so
+    hpg-pore.sh
+
 Before processing your Fast5 files on a Hadoop environment, you have to import them to the Hadoop file system (HDFS), by invoking the command **_import_**:
 
      ./hpg-pore.sh import --in test_fast5 --out fast5_in_hdfs
