@@ -56,8 +56,8 @@ To see all available commands and parameters, type:
 
 Create a folder and download there the previous compressed FAST5 dataset, then uncompress this file:
 
-    $ mkdir tutorial
-    $ cd tutorial
+    $ mkdir ~/tutorial
+    $ cd ~/tutorial
     $ tar zxvf test_fast5.tar.gz
 
 Copy the HPG Pore script, the jar and dynamic library in the folder _tutorial_ (where you have downloaded and uncompressed the dataset). So, you should have these files in that folder:
@@ -67,6 +67,10 @@ Copy the HPG Pore script, the jar and dynamic library in the folder _tutorial_ (
     hpg-pore-0.1.0-jar-with-dependencies.jar
     libhpgpore.so
     hpg-pore.sh
+
+Modify the LD_LIBRARY_PATH environment variable to include the path where the libhpgpore.so shared library is located, e.g.:
+
+    export LD_LIBRARY_PATH=~/tutorial:$LD_LIBRARY_PATH
 
 To run the command **_stats_**, first you should create a folder where to save the output results:
 
