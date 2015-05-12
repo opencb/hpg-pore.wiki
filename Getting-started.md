@@ -2,7 +2,7 @@ You can learn how to use some of the HPG Pore most important features in this 5-
 
 To run this worked example you also need:
 
-* A small FAST5 dataset (86MB, 69 reads): [test_fast5.tar.gz](datasets/test_fast5.tar.gz)
+* A small FAST5 dataset (86MB): [test_fast5.tar.gz](datasets/test_fast5.tar.gz)
     
 HPG Pore runs both:
 
