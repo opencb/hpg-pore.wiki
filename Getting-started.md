@@ -314,4 +314,24 @@ To run the command **_stats_** on a Hadoop system use the parameter __--hadoop__
     drwxrwxr-x. 2 hadoopuser1 hadoopuser1   4096 May 12 11:59 d5c085dc93da5740a906ccfd86aad93c2f0a44c8
     -rw-rw-r--. 1 hadoopuser1 hadoopuser1   1122 May 12 11:59 summary.txt
 
-As commented, the file _summary.txt_ contains statistics The command **_stats_** creates a file _summary.txt_ containing several statistics and a folder per run to save histograms and graphs. In our example:
+As commented, the file _summary.txt_ contains statistics and the folder _d5c085dc93da5740a906ccfd86aad93c2f0a44c8_ contains the histograms and figures for that run.
+
+And for extracting the sequences in format FastQ or FASTA on a Hadoop, use the commands **_fastq_** and **_fasta_** respectively with the parameter __--hadoop__:
+
+    $ mkdir out-fastq
+    $ ./hpg-pore.sh fastq --in fast5_in_hdfs --out out-fastq/ --hadoop
+
+    $ ls -tlr out-fastq/d5c085dc93da5740a906ccfd86aad93c2f0a44c8/
+    total 1224
+    -rw-r--r--. 1 hadoopuser1 hadoopuser1 273008 May 12 12:35 2D.fq
+    -rw-r--r--. 1 hadoopuser1 hadoopuser1 290472 May 12 12:35 complement.fq
+    -rw-r--r--. 1 hadoopuser1 hadoopuser1 684625 May 12 12:35 template.fq
+
+    $ mkdir out-fasta
+    $ ./hpg-pore.sh fasta --in fast5_in_hdfs --out out-fasta/ --hadoop
+
+    $ ls -tlr out-fasta/d5c085dc93da5740a906ccfd86aad93c2f0a44c8/
+    total 616
+    -rw-r--r--. 1 hadoopuser1 hadoopuser1 136711 May 12 12:36 2D.fa
+    -rw-r--r--. 1 hadoopuser1 hadoopuser1 145506 May 12 12:36 complement.fa
+    -rw-r--r--. 1 hadoopuser1 hadoopuser1 343029 May 12 12:36 template.fa
