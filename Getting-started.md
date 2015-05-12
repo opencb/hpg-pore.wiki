@@ -302,3 +302,16 @@ Exporting all:
     -rw-rw-r--. 1 hadoopuser1 hadoopuser1 1715957 May 11 18:05 LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch186_file33_strand.fast5
     ...
     ...
+
+To run the command **_stats_** on a Hadoop system use the parameter __--hadoop__:
+
+     $ mkdir out-stats
+     $ ./hpg-pore.sh stats --in fast5_in_hdfs --out out-stats --hadoop
+
+    $ ls -ltr out-stats/
+    total 816
+    -rw-r--r--. 1 hadoopuser1 hadoopuser1 825198 May 12 11:59 raw.txt
+    drwxrwxr-x. 2 hadoopuser1 hadoopuser1   4096 May 12 11:59 d5c085dc93da5740a906ccfd86aad93c2f0a44c8
+    -rw-rw-r--. 1 hadoopuser1 hadoopuser1   1122 May 12 11:59 summary.txt
+
+As commented, the file _summary.txt_ contains statistics The command **_stats_** creates a file _summary.txt_ containing several statistics and a folder per run to save histograms and graphs. In our example:
