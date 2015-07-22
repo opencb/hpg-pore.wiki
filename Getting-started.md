@@ -189,7 +189,7 @@ A folder is created per run, in our case, we have one run: d5c085dc93da5740a906c
 For a given Fast5 file you can also extract raw data of the electronic signal measured (by executing the command **_events_**) and plot the signal over time (by using the command **_signal_**), e.g. plotting the signal for the first 10 seconds:
 
     $ mkdir out-signal
-    $ /hpg-pore.sh signal --in test_fast5/LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch15_file33_strand.fast5 --out out-signal --min 0 --max 10
+    $ ./hpg-pore.sh signal --in test_fast5/LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch15_file33_strand.fast5 --out out-signal --min 0 --max 10
 
 For this Fast5 file, two signals are plotted for the template and complement sequences:
 
@@ -249,7 +249,7 @@ The HPG Pore's command **_fast5names_** lists the filenames imported to the Hado
 These Fast5 names are useful to extract raw data of the electronic signal measured or to plot that signal from a given Fast5 file, e.g. plotting the signal for the first 10 seconds (on a Hadoop environment you must set the parameter _--hadoop_):
 
     $ mkdir out-signal
-    $ /hpg-pore.sh signal --in fast5_in_hdfs --fast5name LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch15_file33_strand.fast5 --out out-signal --min 0 --max 10 --hadoop
+    $ ./hpg-pore.sh signal --in fast5_in_hdfs --fast5name LomanLabz_PC_E.coli_MG1655_ONI_3058_1_ch15_file33_strand.fast5 --out out-signal --min 0 --max 10 --hadoop
 
 As on the local environment, two images were generated:
 
