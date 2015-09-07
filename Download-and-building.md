@@ -17,7 +17,7 @@ For a HPG Pore's stable version, choose the git branch _master_, both for hpg-po
 
     git checkout master
 
-To build the HPG Aligner application you need to install in your system:
+To build the HPG Pore application you need to install in your system:
 
 * Java
 * Maven
